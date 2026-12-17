@@ -1,0 +1,34 @@
+[
+  {
+    "question": "Do you deliver orders to London or New York?",
+    "domain": "near_domain"
+  },
+  {
+    "question": "How many calories are in a regular chicken biryani?",
+    "domain": "near_domain"
+  },
+  {
+    "question": "Can I book a dining table for 8 people through the delivery app?",
+    "domain": "near_domain"
+  },
+  {
+    "question": "What salary does a delivery rider earn per week in Bengaluru?",
+    "domain": "near_domain"
+  },
+  {
+    "question": "What is the capital city of France?",
+    "domain": "far_domain"
+  },
+  {
+    "question": "How do I solve a quadratic equation using the discriminant?",
+    "domain": "far_domain"
+  },
+  {
+    "question": "Who won the cricket world cup in 2011?",
+    "domain": "far_domain"
+  },
+  {
+    "question": "Explain how photosynthesis converts sunlight into glucose.",
+    "domain": "far_domain"
+  }
+]

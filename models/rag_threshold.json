@@ -1,0 +1,7 @@
+{
+  "threshold": 0.3,
+  "best_retriever": "reranked",
+  "golden_answered_share": 1.0,
+  "oos_refused_share": 0.875,
+  "combined_rate": 0.9583
+}
