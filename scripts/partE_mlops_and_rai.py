@@ -307,7 +307,7 @@ The FastAPI service loads `models/eta_pipeline.joblib`, `models/cancel_pipeline.
 
 ## 2. Packaging and Release Gates (`Dockerfile`, `mlops/pipeline_gates.py`)
 
-- **Container image (`Dockerfile`)**: Based on `python:3.12-slim`, copies and installs `requirements.txt` with `--extra-index-url https://download.pytorch.org/whl/cpu` before copying application code so dependency layers are cached, and starts Uvicorn on `0.0.0.0:8000`.
+- **Container image (`Dockerfile`)**: Based on `python:3.12-slim`, copies and installs `requirements.txt` using the PyTorch CPU wheel index before copying application code so dependency layers are cached, and starts Uvicorn on `0.0.0.0:8000`.
 - **Three release gates (`mlops/pipeline_gates.py`)**:
   - **Data-Quality Gate**: Checks zero NaNs after pipeline imputation, exact transformed feature count, binary `cancelled` target, no constant input features, and minority-class share `>= 0.05`.
   - **Model Gate**: Checks ETA test RMSE `>= 30%` below baseline, cancel-risk PR-AUC `>= 2x` positive rate, and zero NaN probabilities.
@@ -481,7 +481,7 @@ Reference distribution: `data/train.csv` (`n = {len(train_df):,}`). All six nume
 
 ## Limitations
 - Rare positive class (~6.5%) produces moderate precision (~21.4% at threshold 0.60), meaning roughly 4 out of 5 flagged calls are false alarms—acceptable only because a missed cancellation costs 8x a confirmation call (INR 120 vs INR 15).
-- Per-city test positive counts are small (25–39 per city), creating high sampling variance in subgroup TPR.
+- Per-city test positive counts are small ({min(city_pos_counts.values())}–{max(city_pos_counts.values())} per city), creating high sampling variance in subgroup TPR.
 - Trained on 4 months of synthetic winter/spring data; monsoon weather spikes or new payment rails require monitoring via `mlops/drift.py` and periodic retraining.
 
 ## Ethical Considerations

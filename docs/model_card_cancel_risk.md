@@ -29,7 +29,7 @@
 
 ## Limitations
 - Rare positive class (~6.5%) produces moderate precision (~21.4% at threshold 0.60), meaning roughly 4 out of 5 flagged calls are false alarms—acceptable only because a missed cancellation costs 8x a confirmation call (INR 120 vs INR 15).
-- Per-city test positive counts are small (25–39 per city), creating high sampling variance in subgroup TPR.
+- Per-city test positive counts are small (25–41 per city), creating high sampling variance in subgroup TPR.
 - Trained on 4 months of synthetic winter/spring data; monsoon weather spikes or new payment rails require monitoring via `mlops/drift.py` and periodic retraining.
 
 ## Ethical Considerations

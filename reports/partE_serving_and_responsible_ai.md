@@ -6,7 +6,7 @@ The FastAPI service loads `models/eta_pipeline.joblib`, `models/cancel_pipeline.
 
 ## 2. Packaging and Release Gates (`Dockerfile`, `mlops/pipeline_gates.py`)
 
-- **Container image (`Dockerfile`)**: Based on `python:3.12-slim`, copies and installs `requirements.txt` with `--extra-index-url https://download.pytorch.org/whl/cpu` before copying application code so dependency layers are cached, and starts Uvicorn on `0.0.0.0:8000`.
+- **Container image (`Dockerfile`)**: Based on `python:3.12-slim`, copies and installs `requirements.txt` using the PyTorch CPU wheel index before copying application code so dependency layers are cached, and starts Uvicorn on `0.0.0.0:8000`.
 - **Three release gates (`mlops/pipeline_gates.py`)**:
   - **Data-Quality Gate**: Checks zero NaNs after pipeline imputation, exact transformed feature count, binary `cancelled` target, no constant input features, and minority-class share `>= 0.05`.
   - **Model Gate**: Checks ETA test RMSE `>= 30%` below baseline, cancel-risk PR-AUC `>= 2x` positive rate, and zero NaN probabilities.
